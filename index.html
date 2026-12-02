@@ -141,6 +141,8 @@ h3{font-size:22px;line-height:1.2;margin:0;font-weight:700}
 .mrow::-webkit-scrollbar{display:none}
 .mrow button{flex:none;width:64%;max-width:240px;appearance:none;border:0;padding:0;background:none;cursor:pointer;scroll-snap-align:center;color:inherit}
 .mrow img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:130px 130px 6px 6px;display:block;border:3px solid #fffaf4;box-shadow:0 10px 24px rgba(70,40,90,.22)}
+.mrow button.wide{width:86%;max-width:340px}
+.mrow button.wide img{aspect-ratio:3/2;border-radius:10px}
 .mrow span{display:block;font-style:italic;font-size:16px;text-align:center;margin-top:8px;opacity:.85}
 .mnav{display:flex;justify-content:center;gap:10px}
 .mnav button{appearance:none;border:1px solid currentColor;background:transparent;color:inherit;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer;opacity:.75}
@@ -200,6 +202,7 @@ legend{font-weight:600;padding:0 6px}
 /* ---------- photos ---------- */
 .mgrid,.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
 .mgrid button,.grid button{appearance:none;border:0;padding:0;overflow:hidden;aspect-ratio:1;cursor:pointer;background:var(--chip);position:relative}
+.mgrid button.wide{grid-column:1/-1;aspect-ratio:3/2}
 .mgrid img,.grid img{width:100%;height:100%;object-fit:cover;display:block}
 .grid button.broken::after{content:"Photo unavailable";position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--soft);padding:6px;text-align:center}
 .sub2{font-variant:small-caps;letter-spacing:.1em;font-size:19px;font-weight:600;margin:28px 0 0;text-align:center;color:var(--soft)}
@@ -433,6 +436,7 @@ nav a[aria-current=true]{color:var(--btnink);background:var(--btn)}
   <p class="sub">Every haldi splash, sangeet step and phera, in one place.</p>
   <h3 class="sub2">From the engagement</h3>
   <div class="mgrid" id="mgrid"></div>
+  <div id="wedwall" hidden>
   <h3 class="sub2">From the wedding</h3>
   <div class="up" id="upbox" hidden>
     <div class="row2">
@@ -454,6 +458,7 @@ nav a[aria-current=true]{color:var(--btnink);background:var(--btn)}
   <div class="album" id="albumbox" hidden>
     <p>Add your photos from every function to our shared album.</p>
     <a class="btn" id="album-btn" target="_blank" rel="noopener">Add your photos to the album</a>
+  </div>
   </div>
 </section>
 
@@ -588,9 +593,9 @@ const ALBUM='';
 if(/^https:\/\//.test(ALBUM)){$('album-btn').href=ALBUM;$('albumbox').hidden=false}
 
 /* engagement moments */
-const MOM=[['m1','Hand in hand'],['m2','Dancing into forever'],['m3','The ring moment'],['m4','A grand entrance'],['m5','Our first dance'],['m6','Steps in sync'],['m7','A shared smile'],['m8','Walking together'],['m9','Into the evening'],['m10','The yes']];
-$('mrow').innerHTML=MOM.map(([f,c],i)=>`<button type="button" data-i="${i}"><img src="${f}s.jpg" alt="${c}" loading="lazy"><span>${c}</span></button>`).join('');
-$('mgrid').innerHTML=MOM.map(([f,c],i)=>`<button type="button" data-i="${i}" aria-label="Open photo: ${c}"><img src="${f}s.jpg" alt="" loading="lazy"></button>`).join('');
+const MOM=[['m1','Hand in hand'],['m2','Dancing into forever'],['m3','The ring moment'],['m4','A grand entrance'],['m5','Our first dance'],['m6','Steps in sync'],['m7','A shared smile'],['m8','Walking together'],['m9','Into the evening'],['m10','The yes'],['m11','With the family','w'],['m12','All smiles','w'],['m13','Family blessings','w']];
+$('mrow').innerHTML=MOM.map(([f,c,w],i)=>`<button type="button" data-i="${i}"${w?' class="wide"':''}><img src="${f}s.jpg" alt="${c}" loading="lazy"><span>${c}</span></button>`).join('');
+$('mgrid').innerHTML=MOM.map(([f,c,w],i)=>`<button type="button" data-i="${i}"${w?' class="wide"':''} aria-label="Open photo: ${c}"><img src="${f}s.jpg" alt="" loading="lazy"></button>`).join('');
 const mStep=d=>{const r=$('mrow'),w=r.querySelector('button')?.offsetWidth||200;r.scrollBy({left:d*(w+12),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
 $('mprev').addEventListener('click',()=>mStep(-1));$('mnext').addEventListener('click',()=>mStep(1));
 $('mrow').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();mStep(-1)}if(e.key==='ArrowRight'){e.preventDefault();mStep(1)}});
@@ -641,7 +646,7 @@ const status=t=>{$('wall-status').textContent=t;$('wall-status').hidden=!t};
 const load=async()=>{if(!PHOTO_API)return;
  try{const r=await fetch(PHOTO_API+'?t='+Date.now());const d=await r.json();
   photos=(Array.isArray(d.photos)?d.photos:[]).filter(p=>p&&isId(p.id)).map(p=>({id:p.id,ev:typeof p.ev==='string'&&EVN[p.ev]?p.ev:'',name:typeof p.name==='string'?p.name.slice(0,40):'',at:typeof p.at==='number'?p.at:0}));
-  status(photos.length?'':'No photos yet. Be the first to add one!');renderGrid()}
+  if(photos.length)$('wedwall').hidden=false;status(photos.length?'':(ALLOW_UPLOAD?'No photos yet. Be the first to add one!':''));renderGrid()}
  catch(e){status(photos.length?'':'Couldn’t load the photos right now. Please try again in a bit.')}};
 $('file').addEventListener('change',async e=>{const files=[...e.target.files];e.target.value='';if(!files.length||!PHOTO_API)return;
  const ev=$('up-ev').value,name=$('up-name').value.trim();try{localStorage.setItem('sh-up-name',name)}catch(_){}
@@ -653,7 +658,9 @@ $('file').addEventListener('change',async e=>{const files=[...e.target.files];e.
   catch(err){bad++}}
  $('upmsg').textContent=(ok?`${ok} photo${ok>1?'s':''} added. Thank you!`:'')+(bad?` ${bad} couldn’t be uploaded. Please try again.`:'');
  if(ok){toast('Added to the wall');load()}});
-if(PHOTO_API){$('upbox').hidden=false;load();setInterval(()=>{if(!document.hidden)load()},60000)}
+/* Guest uploads are switched off for now: set ALLOW_UPLOAD=true to turn them back on. */
+const ALLOW_UPLOAD=false;
+if(PHOTO_API){if(ALLOW_UPLOAD){$('upbox').hidden=false;$('wedwall').hidden=false}load();setInterval(()=>{if(!document.hidden)load()},60000)}
 else status('Photos from the wedding will appear here.');
 
 /* envelope */
