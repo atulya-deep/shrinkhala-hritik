@@ -59,7 +59,7 @@ h3{font-size:22px;line-height:1.2;margin:0;font-weight:700}
 /* ---------- envelope ---------- */
 .env-wrap{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--field);background-image:inherit;transition:opacity .9s ease .9s,visibility 0s linear 1.8s}
 .env-wrap.open{opacity:0;visibility:hidden}
-.env-stage{display:grid;justify-items:center;gap:22px;padding:20px}
+.env-stage{display:grid;justify-items:center;gap:18px;padding:20px}
 .env{position:relative;width:min(80vw,340px);aspect-ratio:3/4;perspective:1200px;cursor:pointer;border:0;padding:0;background:none;filter:drop-shadow(0 26px 40px rgba(70,40,90,.28));transition:transform .9s cubic-bezier(.6,0,.3,1) .7s}
 .env-wrap.open .env{transform:translateY(40px) scale(.96)}
 .env .paper{position:absolute;inset:0;border-radius:6px;overflow:hidden;background:#f7eee3}
@@ -80,6 +80,8 @@ h3{font-size:22px;line-height:1.2;margin:0;font-weight:700}
 .seal{position:absolute;left:50%;top:46%;width:64px;height:64px;transform:translate(-50%,-50%);border-radius:50%;z-index:5;box-shadow:0 0 0 4px #c9a25e,0 0 0 6px #fff4df,0 6px 14px rgba(60,30,40,.35);overflow:hidden;transition:opacity .4s ease}
 .seal img{width:100%;height:100%;object-fit:cover;display:block}
 .env-wrap.open .seal{opacity:0}
+.env-mono{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 3px #c9a25e,0 0 0 5px #fff4df,0 8px 20px rgba(70,40,90,.22);margin-bottom:-8px}
+.card-mono{width:92px;height:92px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 14px;box-shadow:0 0 0 2px var(--gold),0 0 0 4px var(--card),0 0 0 5px color-mix(in srgb,var(--gold) 50%,transparent)}
 .tap{font-style:italic;color:var(--soft);font-size:19px;animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.45}}
 .env-to{font-family:"Great Vibes",cursive;font-size:34px;color:var(--ink);text-align:center;line-height:1.1}
@@ -261,6 +263,7 @@ nav a[aria-current=true]{color:var(--btnink);background:var(--btn)}
 <!-- envelope -->
 <div class="env-wrap" id="envwrap">
   <div class="env-stage">
+    <img class="env-mono" src="mono.jpg" alt="Shrinkhala and Hritik monogram">
     <p class="env-to">For you &amp; your family</p>
     <button type="button" class="env" id="env" aria-label="Open the invitation">
       <div class="paper"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -304,6 +307,7 @@ nav a[aria-current=true]{color:var(--btnink);background:var(--btn)}
   <div class="frame rv">
     <svg class="corner tl" aria-hidden="true"><use href="#cluster"/></svg><svg class="corner tr" aria-hidden="true"><use href="#cluster"/></svg>
     <svg class="corner bl" aria-hidden="true"><use href="#cluster"/></svg><svg class="corner br" aria-hidden="true"><use href="#cluster"/></svg>
+    <img class="card-mono" src="mono.jpg" alt="Shrinkhala and Hritik monogram">
     <div class="deva">॥ श्री गणेशाय नमः ॥</div>
     <p class="sc" style="margin:14px 0 0">Together with their families</p>
     <p class="lead">it is our pleasure to invite you to the wedding celebration of</p>
@@ -436,30 +440,6 @@ nav a[aria-current=true]{color:var(--btnink);background:var(--btn)}
   <p class="sub">Every haldi splash, sangeet step and phera, in one place.</p>
   <h3 class="sub2">From the engagement</h3>
   <div class="mgrid" id="mgrid"></div>
-  <div id="wedwall" hidden>
-  <h3 class="sub2">From the wedding</h3>
-  <div class="up" id="upbox" hidden>
-    <div class="row2">
-      <label>Your name<em>optional</em><input id="up-name" maxlength="40" autocomplete="name"></label>
-      <label>Which function?
-        <select id="up-ev"><option value="">Just because</option></select>
-      </label>
-    </div>
-    <label class="btn upbtn" id="upbtn">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
-      Take or add photos
-      <input type="file" id="file" accept="image/*" multiple>
-    </label>
-    <p class="small center" id="upmsg" aria-live="polite"></p>
-  </div>
-  <div class="chips" id="chips" role="tablist" aria-label="Filter by function"></div>
-  <p class="small center" id="wall-status" aria-live="polite">Loading photos…</p>
-  <div class="grid" id="grid"></div>
-  <div class="album" id="albumbox" hidden>
-    <p>Add your photos from every function to our shared album.</p>
-    <a class="btn" id="album-btn" target="_blank" rel="noopener">Add your photos to the album</a>
-  </div>
-  </div>
 </section>
 
 <!-- updates + family -->
@@ -605,7 +585,7 @@ const lb=document.createElement('div');lb.className='lb';lb.hidden=true;lb.setAt
 lb.innerHTML='<div class="bar"><button type="button" data-a="close">Close</button></div><img alt=""><div><div class="cap"></div><div class="nav2"><button type="button" data-a="prev" aria-label="Previous photo">‹ Prev</button><button type="button" data-a="next" aria-label="Next photo">Next ›</button></div></div>';
 document.body.appendChild(lb);
 const lbImg=lb.querySelector('img'),lbCap=lb.querySelector('.cap');
-let lbList=[],lbI=0,photos=[],filt='all';
+let lbList=[],lbI=0;
 const momList=MOM.map(([f,c])=>({src:f+'.jpg',cap:c}));
 const showLb=()=>{const p=lbList[lbI];if(!p){closeLb();return}
  lbImg.src=p.src;lbCap.textContent=(p.cap?p.cap+'   ':'')+(lbI+1)+' / '+lbList.length};
@@ -615,53 +595,10 @@ const step=d=>{const n=lbList.length;if(!n)return;lbI=(lbI+d+n)%n;showLb()};
 const momOpen=e=>{const b=e.target.closest('button[data-i]');if(b)openLb(momList,+b.dataset.i)};
 $('mrow').addEventListener('click',momOpen);$('mgrid').addEventListener('click',momOpen);
 
-/* wedding photo wall: photos live in a Google Drive folder, served by the "Wedding Photos API" Apps Script. */
-const PHOTO_API='https://script.google.com/macros/s/AKfycbwiMiY3cvCnaF9eFAnwCR6r4OKrfVCbTASBC4-iEuwxFkliiJf-D1BUlryvnCy2Sa_w/exec';
-const EVN=Object.fromEntries(EV.map(e=>[e.id,e.name]));
-$('up-ev').insertAdjacentHTML('beforeend',EV.map(e=>`<option value="${e.id}">${e.name}</option>`).join(''));
-{const n=new Date(),l=EV.find(e=>n>=T(e.s)&&n<T(e.e));$('up-ev').value=l?l.id:''}
-try{$('up-name').value=localStorage.getItem('sh-up-name')||''}catch(e){}
-const isId=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{10,100}$/.test(x);
-const thumb=(id,w)=>'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w'+w;
-const shown=()=>filt==='all'?photos:photos.filter(p=>p.ev===filt);
-const wallList=()=>shown().map(p=>{const when=p.at?new Date(p.at).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'';return{src:thumb(p.id,1600),cap:[p.ev&&EVN[p.ev],p.name,when].filter(Boolean).join(' · ')}});
-const renderGrid=()=>{const have=new Set(photos.map(p=>p.ev).filter(Boolean));
- const list=[['all','All']].concat(EV.filter(e=>have.has(e.id)).map(e=>[e.id,e.name]));if(!list.some(c=>c[0]===filt))filt='all';
- $('chips').hidden=list.length<2;
- $('chips').innerHTML=list.map(([k,v])=>`<button type="button" role="tab" data-k="${k}" aria-selected="${k===filt}">${v}</button>`).join('');
- const g=$('grid');g.textContent='';
- shown().forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.dataset.i=i;b.setAttribute('aria-label','Open photo'+(p.ev&&EVN[p.ev]?' from '+EVN[p.ev]:''));
-  const im=document.createElement('img');im.loading='lazy';im.alt='';im.referrerPolicy='no-referrer';im.src=thumb(p.id,500);im.onerror=()=>{im.remove();b.classList.add('broken')};b.appendChild(im);g.appendChild(b)})};
-$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.k;renderGrid()});
-$('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLb(wallList(),+b.dataset.i)});
-lbImg.referrerPolicy='no-referrer';
+/* lightbox controls */
 lb.addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;
  if(a==='close')closeLb();else if(a==='prev')step(-1);else if(a==='next')step(1);else if(e.target===lb)closeLb()});
 document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
-const shrink=async f=>{const bm=await createImageBitmap(f);const k=Math.min(1,1800/Math.max(bm.width,bm.height));
-  const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
-  return await new Promise((r,j)=>c.toBlob(b=>b?r(b):j(new Error('encode')),'image/jpeg',.84))};
-const b64=blob=>new Promise((r,j)=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.onerror=j;fr.readAsDataURL(blob)});
-const status=t=>{$('wall-status').textContent=t;$('wall-status').hidden=!t};
-const load=async()=>{if(!PHOTO_API)return;
- try{const r=await fetch(PHOTO_API+'?t='+Date.now());const d=await r.json();
-  photos=(Array.isArray(d.photos)?d.photos:[]).filter(p=>p&&isId(p.id)).map(p=>({id:p.id,ev:typeof p.ev==='string'&&EVN[p.ev]?p.ev:'',name:typeof p.name==='string'?p.name.slice(0,40):'',at:typeof p.at==='number'?p.at:0}));
-  if(photos.length)$('wedwall').hidden=false;status(photos.length?'':(ALLOW_UPLOAD?'No photos yet. Be the first to add one!':''));renderGrid()}
- catch(e){status(photos.length?'':'Couldn’t load the photos right now. Please try again in a bit.')}};
-$('file').addEventListener('change',async e=>{const files=[...e.target.files];e.target.value='';if(!files.length||!PHOTO_API)return;
- const ev=$('up-ev').value,name=$('up-name').value.trim();try{localStorage.setItem('sh-up-name',name)}catch(_){}
- let ok=0,bad=0;
- for(let i=0;i<files.length;i++){$('upmsg').textContent=`Uploading ${i+1} of ${files.length}…`;
-  try{const b=await shrink(files[i]);const data=await b64(b);
-   const r=await fetch(PHOTO_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({data,type:'image/jpeg',ev,name})});
-   const d=await r.json();if(d&&d.ok)ok++;else bad++}
-  catch(err){bad++}}
- $('upmsg').textContent=(ok?`${ok} photo${ok>1?'s':''} added. Thank you!`:'')+(bad?` ${bad} couldn’t be uploaded. Please try again.`:'');
- if(ok){toast('Added to the wall');load()}});
-/* Guest uploads are switched off for now: set ALLOW_UPLOAD=true to turn them back on. */
-const ALLOW_UPLOAD=false;
-if(PHOTO_API){if(ALLOW_UPLOAD){$('upbox').hidden=false;$('wedwall').hidden=false}load();setInterval(()=>{if(!document.hidden)load()},60000)}
-else status('Photos from the wedding will appear here.');
 
 /* envelope */
 const envW=$('envwrap');let opened=false;
