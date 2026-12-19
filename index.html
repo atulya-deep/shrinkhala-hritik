@@ -380,6 +380,16 @@ nav a[aria-current=true]{background:var(--maroon-bg);color:#fffaf0}
 .env-mono{box-shadow:0 0 0 3px #a8792e,0 0 0 6px #fffaf0,0 0 0 7px #a8792e,0 8px 20px rgba(110,36,24,.22)}
 .env-to{color:var(--maroon)}
 
+.stay{position:relative;margin:34px 4px 4px;padding:46px 22px 24px;text-align:center;background:var(--card);border-radius:160px 160px 14px 14px/110px 110px 14px 14px;box-shadow:0 0 0 1.5px var(--gold),0 0 0 6px var(--card),0 0 0 7px color-mix(in srgb,var(--gold) 45%,transparent),0 12px 28px rgba(110,36,24,.12)}
+.stay .crest{position:absolute;left:50%;top:-26px;width:110px;height:52px;transform:translateX(-50%)}
+.stay h3{font-family:"Cinzel",serif;font-weight:600;font-size:19px;letter-spacing:.06em;line-height:1.3;color:var(--maroon);margin-top:8px}
+.stay p{margin:12px auto 0;max-width:360px}
+.stay p b{color:var(--maroon)}
+.stay-row{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:16px}
+.stay-row span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--chip);box-shadow:inset 0 0 0 1px var(--gold);font-family:"Cinzel",serif;font-size:12.5px;letter-spacing:.06em;color:var(--maroon)}
+.stay-row i{font-style:normal;font-size:22px;line-height:1;color:var(--gold);font-weight:600}
+.vimg{margin-top:26px}
+
 </style>
 </head>
 <body class="locked">
@@ -526,14 +536,20 @@ nav a[aria-current=true]{background:var(--maroon-bg);color:#fffaf0}
 <section id="venue">
   <h2 class="title rv">The Venue</h2>
   <p class="sub">Ranavillas Palace · Sitapura, Jaipur</p>
+  <div class="stay rv">
+    <svg class="crest" aria-hidden="true"><use href="#crest"/></svg>
+    <h3>Stay &amp; Celebrate<br>Under One Roof</h3>
+    <p>Your stay is at <b>Ranavillas Palace</b>, the same palace where every function takes place. From your room, each celebration is just a short walk away.</p>
+    <div class="stay-row"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>Accommodation</span><i>=</i><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V10a8 8 0 0 1 16 0v11z"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/></svg>Function venue</span></div>
+  </div>
   <div class="vimg rv"><img src="venue.jpg" alt="Ranavillas Palace lit up at dusk"></div>
   <div class="gal" tabindex="0" aria-label="Venue photos"><img src="v1.jpg" alt="Courtyard with fountain"><img src="v2.jpg" alt="Poolside"><img src="v3.jpg" alt="Inner courtyard from above"></div>
   <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Ranavillas+Palace+Sitapura+Jaipur">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>See on map</a></div>
   <div class="facts">
-    <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/></svg><span>All functions are at the palace, so once you arrive you won't need to travel between venues.</span></div>
+    <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/></svg><span>All functions and your accommodation are at the same palace, so once you arrive you won't need to travel anywhere.</span></div>
     <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 16l20-6-3-2-6 2-6-6-2 1 4 6-5 2-2-1-1 1z"/></svg><span>Sitapura is in south Jaipur, on the side of the city closest to Jaipur International Airport.</span></div>
-    <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2"/></svg><span>Accommodation details will be shared once we receive your RSVP.</span></div>
+    <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2"/></svg><span>Room details will be shared once we receive your RSVP.</span></div>
   </div>
 </section>
 
@@ -547,7 +563,7 @@ nav a[aria-current=true]{background:var(--maroon-bg);color:#fffaf0}
     <div id="rsvp-done" class="done" hidden>
       <h3>Thank you!</h3>
       <p id="done-msg">Your RSVP has been sent to the family.</p>
-      <p class="small">Accommodation details will be shared with you soon.</p>
+      <p class="small">You'll be staying at Ranavillas Palace, where all the functions are held. Room details will be shared with you soon.</p>
       <button type="button" class="btn ghost" id="rsvp-again">Send another RSVP</button>
     </div>
 
@@ -650,7 +666,7 @@ const EV=[
 const UPDATES=[
  {t:'RSVP by 31 December 2026',d:'Fill in the short RSVP form below. It takes about a minute.'},
  {t:'Share your travel plans early',d:'Add your arrival and departure in the RSVP form so we can plan stays and pickups.'},
- {t:'Accommodation',d:'Room details will be shared with you once we receive your RSVP.'}];
+ {t:'Stay at the venue',d:'Your accommodation is at Ranavillas Palace itself, the same venue as all the functions. Room details will be shared once we receive your RSVP.'}];
 const T=s=>new Date(s+':00+05:30');
 const VENUE='Ranavillas Palace, Sitapura, Jaipur';
 const fmtT=d=>d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'}).replace(' ',' ');
