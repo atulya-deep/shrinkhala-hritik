@@ -782,7 +782,7 @@ body.locked .scroll{transform:scale(1.04);opacity:0}
 </footer>
 </main>
 
-<audio id="bgm" src="music.mp3" loop preload="none"></audio>
+<audio id="bgm" src="music.mp3" loop preload="auto" playsinline></audio>
 <button type="button" class="mus" id="mus" aria-label="Play music" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/><path class="x" d="M4 4l16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 <nav aria-label="Sections">
   <a href="#home" data-s="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V10a8 8 0 0 1 16 0v11z"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/></svg>Invite</a>
@@ -946,7 +946,7 @@ const openEnv=(fast)=>{if(opened)return;opened=true;$('env').disabled=true;
  at(1300,()=>envW.classList.add('s3'));           /* glide through the doorway while the doors finish opening */
  at(2500,()=>{envW.classList.add('s4');document.body.classList.remove('locked')}); /* light fades, page drifts in */
  at(4000,finish)};
-$('env').addEventListener('click',()=>openEnv(false));$('skip').addEventListener('click',()=>openEnv(true));
+$('env').addEventListener('click',()=>{openEnv(false);window.shStartMusic&&window.shStartMusic()});$('skip').addEventListener('click',()=>{openEnv(true);window.shStartMusic&&window.shStartMusic()});
 let seen=false;try{seen=sessionStorage.getItem('sh-opened')==='1'}catch(e){}
 if(seen||location.hash&&location.hash!=='#home'&&location.hash!=='#top'){opened=true;envW.hidden=true;document.body.classList.remove('locked')}
 $('home').tabIndex=-1;
@@ -955,10 +955,13 @@ $('home').tabIndex=-1;
 const bgm=$('bgm'),mus=$('mus');let musOff=false;try{musOff=localStorage.getItem('sh-music')==='off'}catch(e){}
 const setMus=on=>{mus.setAttribute('aria-pressed',on?'true':'false');mus.setAttribute('aria-label',on?'Mute music':'Play music')};
 const playMus=()=>{bgm.volume=0;const p=bgm.play();if(p)p.then(()=>{setMus(true);let v=0;const t=setInterval(()=>{v=Math.min(.55,v+.05);bgm.volume=v;if(v>=.55)clearInterval(t)},120)}).catch(()=>setMus(false))};
-mus.hidden=false;setMus(false);
+mus.hidden=false;setMus(false);window.shStartMusic=()=>{if(!musOff&&bgm.paused)playMus()};
 mus.addEventListener('click',e=>{e.stopPropagation();if(bgm.paused){musOff=false;try{localStorage.removeItem('sh-music')}catch(_){}playMus()}else{bgm.pause();setMus(false);musOff=true;try{localStorage.setItem('sh-music','off')}catch(_){}}});
-const firstTap=()=>{document.removeEventListener('pointerdown',firstTap,true);if(!musOff&&bgm.paused)playMus()};
-document.addEventListener('pointerdown',firstTap,true);
+/* Android only counts a finished tap (touchend / click) as permission to play sound, so listen for those */
+const TAP_EVS=['touchend','click','keydown'];
+const firstTap=()=>{if(musOff||!bgm.paused)return;playMus()};
+TAP_EVS.forEach(ev=>document.addEventListener(ev,firstTap,{capture:true,passive:true}));
+bgm.addEventListener('playing',()=>TAP_EVS.forEach(ev=>document.removeEventListener(ev,firstTap,{capture:true})));
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!bgm.paused){bgm.pause();bgm.dataset.wasOn='1'}}else if(bgm.dataset.wasOn){delete bgm.dataset.wasOn;bgm.play().catch(()=>{})}});
 
 /* gentle eased scroll for the menu tabs and in-page links */
