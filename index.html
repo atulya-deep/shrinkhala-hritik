@@ -423,6 +423,22 @@ nav a[aria-current=true]{background:var(--maroon-bg);color:#fffaf0}
 @media (min-aspect-ratio:3/5){.d-stage{width:50vh;height:100vh}.door-wrap{background:radial-gradient(circle,transparent 7px,rgba(185,146,95,.22) 7.6px,rgba(185,146,95,.22) 8.4px,transparent 9px) 0 0/22px 22px,linear-gradient(90deg,#dcc29b,#ecd7b6 30%,#ecd7b6 70%,#dcc29b)}}
 @media (prefers-reduced-motion:reduce){.d-pill{animation:none}.door-wrap *,.door-wrap{transition-duration:.01s!important;transition-delay:0s!important}}
 
+/* ---------- invitation card on the illustrated template ---------- */
+.invite.tpl{padding:0}
+.tcard{position:relative;width:100%;aspect-ratio:788/1393;background:url(card.jpg) center/cover no-repeat;container-type:inline-size;overflow:hidden}
+.ttext{position:absolute;left:14%;right:14%;top:15.5%;height:47%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#4a2a1c}
+.ttext p{margin:0}
+.tmono{width:14cqw;aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 .4cqw #a8792e,0 0 0 1.1cqw rgba(255,250,240,.9),0 0 0 1.4cqw #a8792e}
+.tdeva{font-family:"Tiro Devanagari Hindi",serif;color:#6e2418;font-size:3.5cqw;margin-top:2.4cqw}
+.tsc{font-family:"Cinzel",serif;font-size:3.3cqw;letter-spacing:.12em;color:#8a6224;margin-top:1.8cqw!important}
+.tlead{font-style:italic;font-size:3.9cqw;color:#5a3a28}
+.tnames{font-family:"Great Vibes",cursive;font-weight:400;font-size:12.5cqw;line-height:.98;color:#6e2418;margin:1.2cqw 0 1.4cqw}
+.tnames span{display:block;font-size:.5em;color:#a8792e;line-height:1.1}
+.tpar{font-size:3.25cqw;line-height:1.3;color:#5a3a28;margin-top:.8cqw!important}
+.tpar b{color:#6e2418;font-weight:700}
+.tdate{font-family:"Cinzel",serif;font-weight:600;font-size:4.3cqw;letter-spacing:.08em;color:#6e2418;margin-top:2.2cqw!important;padding:1cqw 3cqw;border-top:1px solid rgba(168,121,46,.7);border-bottom:1px solid rgba(168,121,46,.7)}
+.tvenue{font-size:3.5cqw;color:#5a3a28;margin-top:1.2cqw!important;font-style:italic}
+
 </style>
 </head>
 <body class="locked">
@@ -581,18 +597,19 @@ nav a[aria-current=true]{background:var(--maroon-bg);color:#fffaf0}
 <main class="scroll" id="top">
 
 <!-- invitation -->
-<section class="invite" id="home">
-  <div class="frame rv">
-    <svg class="corner tl" aria-hidden="true"><use href="#cluster"/></svg><svg class="corner tr" aria-hidden="true"><use href="#cluster"/></svg>
-    <svg class="corner bl" aria-hidden="true"><use href="#cluster"/></svg><svg class="corner br" aria-hidden="true"><use href="#cluster"/></svg>
-    <img class="card-mono" src="mono.jpg" alt="Shrinkhala and Hritik monogram">
-    <div class="deva">॥ श्री गणेशाय नमः ॥</div>
-    <p class="sc" style="margin:14px 0 0">Together with their families</p>
-    <p class="lead">it is our pleasure to invite you to the wedding celebration of</p>
-    <h1 class="names">Shrinkhala<span class="amp">&amp;</span>Hritik</h1>
-    <p class="parents"><b>Shrinkhala Shikhar</b><br>daughter of Girish Chandra Prasad &amp; Sunita Prasad<br><br><b>Hritik Soni</b><br>son of Manoj Soni &amp; Asha Soni</p>
-    <div class="dateblk"><span class="side">February</span><span class="big">8–10<small>Mon – Wed</small></span><span class="side">2027</span></div>
-    <div class="venue-line"><span class="sc">at</span><b>Ranavillas Palace</b><span class="small">Sitapura, Jaipur</span></div>
+<section class="invite tpl" id="home">
+  <div class="tcard rv" role="img" aria-label="Invitation: a couple in wedding attire beside a lake with peacocks and an elephant, framed by a palace arch with lanterns">
+    <div class="ttext">
+      <img class="tmono" src="mono.jpg" alt="Shrinkhala and Hritik monogram">
+      <div class="tdeva">॥ श्री गणेशाय नमः ॥</div>
+      <p class="tsc">Together with their families</p>
+      <p class="tlead">invite you to the wedding celebration of</p>
+      <h1 class="tnames">Shrinkhala<span>&amp;</span>Hritik</h1>
+      <p class="tpar"><b>Shrinkhala Shikhar</b>, daughter of Girish Chandra Prasad &amp; Sunita Prasad</p>
+      <p class="tpar"><b>Hritik Soni</b>, son of Manoj Soni &amp; Asha Soni</p>
+      <p class="tdate">8 · 9 · 10 February 2027</p>
+      <p class="tvenue">Ranavillas Palace, Sitapura, Jaipur</p>
+    </div>
   </div>
 </section>
 
