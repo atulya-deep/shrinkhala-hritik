@@ -34,7 +34,7 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:12px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
 body{margin:0;background:var(--field);color:var(--ink);font:18px/1.55 "Cormorant Garamond",Georgia,serif;overflow-x:clip;
 background-image:radial-gradient(circle at 25% 20%,rgba(224,189,120,.5) 0 2px,rgba(224,189,120,.16) 3px,transparent 7px),radial-gradient(ellipse 4px 9px at 70% 60%,rgba(150,118,190,.26) 0 100%,transparent 101%),radial-gradient(ellipse 3px 6px at 40% 80%,rgba(214,150,165,.26) 0 100%,transparent 101%);background-size:64px 64px,48px 48px,80px 80px;background-attachment:fixed}
 body.locked{overflow:hidden}
@@ -105,12 +105,12 @@ h3{font-size:22px;line-height:1.2;margin:0;font-weight:700}
 /* page settles in as the envelope fades */
 .scroll{transition:transform 1.1s cubic-bezier(.2,.7,.2,1),opacity 1s ease}
 body.locked .scroll{transform:scale(.97);opacity:.0}
-@media (prefers-reduced-motion:reduce){.tap{animation:none}.env-wrap *,.env-wrap,.scroll{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){.tap{animation:none}}
 
 /* reveal on scroll */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
 
 /* ---------- invitation card with floral frame ---------- */
 .invite{padding:34px 18px 40px}
@@ -421,7 +421,7 @@ nav a[aria-current=true]{background:var(--maroon-bg);color:#fffaf0}
 .door-wrap.s3 .d-stage{transform:translate(-50%,-50%) scale(2.4)}
 .door-wrap.s4{opacity:0}
 @media (min-aspect-ratio:3/5){.d-stage{width:50vh;height:100vh}.door-wrap{background:radial-gradient(circle,transparent 7px,rgba(185,146,95,.22) 7.6px,rgba(185,146,95,.22) 8.4px,transparent 9px) 0 0/22px 22px,linear-gradient(90deg,#dcc29b,#ecd7b6 30%,#ecd7b6 70%,#dcc29b)}}
-@media (prefers-reduced-motion:reduce){.d-pill{animation:none}.door-wrap *,.door-wrap{transition-duration:.01s!important;transition-delay:0s!important}}
+@media (prefers-reduced-motion:reduce){.d-pill{animation:none}}
 
 /* ---------- invitation card on the illustrated template ---------- */
 .invite.tpl{padding:0}
@@ -904,7 +904,7 @@ if(/^https:\/\//.test(ALBUM)){$('album-btn').href=ALBUM;$('albumbox').hidden=fal
 const MOM=[['m1','Hand in hand'],['m2','Dancing into forever'],['m3','The ring moment'],['m4','A grand entrance'],['m5','Our first dance'],['m6','Steps in sync'],['m7','A shared smile'],['m8','Walking together'],['m9','Into the evening'],['m10','The yes'],['m11','With the family','w'],['m12','All smiles','w'],['m13','Family blessings','w']];
 $('mrow').innerHTML=MOM.map(([f,c,w],i)=>`<button type="button" data-i="${i}"${w?' class="wide"':''}><img src="${f}s.jpg" alt="${c}" loading="lazy"><span>${c}</span></button>`).join('');
 $('mgrid').innerHTML=MOM.map(([f,c,w],i)=>`<button type="button" data-i="${i}"${w?' class="wide"':''} aria-label="Open photo: ${c}"><img src="${f}s.jpg" alt="" loading="lazy"></button>`).join('');
-const mStep=d=>{const r=$('mrow'),w=r.querySelector('button')?.offsetWidth||200;r.scrollBy({left:d*(w+12),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+const mStep=d=>{const r=$('mrow'),w=r.querySelector('button')?.offsetWidth||200;r.scrollBy({left:d*(w+12),behavior:'smooth'})};
 $('mprev').addEventListener('click',()=>mStep(-1));$('mnext').addEventListener('click',()=>mStep(1));
 $('mrow').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();mStep(-1)}if(e.key==='ArrowRight'){e.preventDefault();mStep(1)}});
 
@@ -933,7 +933,7 @@ const envW=$('envwrap');let opened=false;
 const PET=['#c2456b','#e88aa0','#f3b3c0','#fffdf7','#e9a03b','#e2c07a'];
 $('petals').innerHTML=Array.from({length:16},(_,k)=>{const a=-Math.PI/2+(k/15-.5)*2.6,dist=140+((k*37)%90);
  return `<i style="--c:${PET[k%PET.length]};--x:${Math.round(Math.cos(a)*dist)}px;--y:${Math.round(Math.sin(a)*dist-40)}px;--r:${(k%2?1:-1)*(120+k*23)}deg;--d:${(k%5)*0.06}s"></i>`}).join('');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce=false; /* transitions are tap-triggered, so they play even with the phone's reduce-motion setting */
 const finish=()=>{envW.hidden=true;$('home').focus({preventScroll:true})};
 const openEnv=(fast)=>{if(opened)return;opened=true;$('env').disabled=true;
  try{sessionStorage.setItem('sh-opened','1')}catch(e){}
@@ -946,7 +946,7 @@ const openEnv=(fast)=>{if(opened)return;opened=true;$('env').disabled=true;
  at(4400,finish)};
 $('env').addEventListener('click',()=>{openEnv(false);window.shStartMusic&&window.shStartMusic()});$('skip').addEventListener('click',()=>{openEnv(true);window.shStartMusic&&window.shStartMusic()});
 let seen=false;try{seen=sessionStorage.getItem('sh-opened')==='1'}catch(e){}
-if(seen||location.hash&&location.hash!=='#home'&&location.hash!=='#top'){opened=true;envW.hidden=true;document.body.classList.remove('locked')}
+if(location.hash&&location.hash!=='#home'&&location.hash!=='#top'){opened=true;envW.hidden=true;document.body.classList.remove('locked')}
 $('home').tabIndex=-1;
 
 /* background music: starts with the guest's first tap (browsers block sound before that) */
