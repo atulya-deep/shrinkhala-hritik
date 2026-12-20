@@ -439,6 +439,22 @@ nav a[aria-current=true]{background:var(--maroon-bg);color:#fffaf0}
 .tdate{font-family:"Cinzel",serif;font-weight:600;font-size:4.3cqw;letter-spacing:.08em;color:#6e2418;margin-top:2.2cqw!important;padding:1cqw 3cqw;border-top:1px solid rgba(168,121,46,.7);border-bottom:1px solid rgba(168,121,46,.7)}
 .tvenue{font-size:3.5cqw;color:#5a3a28;margin-top:1.2cqw!important;font-style:italic}
 
+/* ---------- whole invite in the illustrated palace template ---------- */
+.scroll{color-scheme:light;container-type:inline-size;background:#ebeae4 url(pal-mid.jpg) top/100% auto repeat-y!important;color:#4a2a1c}
+.scroll .pal{background:url(pal-mid.jpg) top/100% auto repeat-y!important;color:#4a2a1c;padding-left:max(26px,9cqw);padding-right:max(26px,9cqw)}
+.scroll .pal.arch{background:url(pal-top.jpg) top/100% auto no-repeat,url(pal-mid.jpg) top/100% auto repeat-y!important;padding-top:31cqw;padding-bottom:40px}
+.scroll .pal.arch>h2.title:first-of-type,.scroll .pal.arch>.paper>h2.title:first-child{margin-top:0}
+.scroll .scene.pal{padding:24px max(26px,9cqw)}
+.scroll .scene.pal .ph{border-radius:999px 999px 14px 14px/62% 62% 14px 14px;box-shadow:0 0 0 2px #a8792e,0 0 0 7px #fffaf0,0 0 0 8px rgba(168,121,46,.5)}
+.scroll .scene.pal img{-webkit-mask-image:none;mask-image:none}
+.scroll .pal .toran,.scroll .pal .lanterns{display:none}
+.scroll .pal .sub,.scroll .pal .small{color:#6a4a36}
+.scroll .night.pal{padding-top:31cqw}
+.scroll .rsvp.pal .paper{background:rgba(255,250,240,.94);box-shadow:0 0 0 1.5px #a8792e,0 0 0 6px rgba(255,250,240,.94),0 0 0 7px rgba(168,121,46,.45),0 14px 30px rgba(110,36,24,.12)}
+.scroll .foot.pal{background:url(pal-bot.jpg) bottom/100% auto no-repeat,url(pal-mid.jpg) top/100% auto repeat-y!important;padding-top:24px;padding-bottom:calc(68cqw + 10px)}
+.scroll{padding-bottom:0!important}
+.scroll .foot.pal{margin-bottom:0}
+
 </style>
 </head>
 <body class="locked">
@@ -614,12 +630,12 @@ nav a[aria-current=true]{background:var(--maroon-bg);color:#fffaf0}
 </section>
 
 <!-- photo scene -->
-<section class="scene">
+<section class="scene pal">
   <div class="ph rv"><img src="hero.jpg" alt="Shrinkhala and Hritik holding hands at their engagement"><div class="cap">Shrinkhala &amp; Hritik</div></div>
 </section>
 
 <!-- countdown -->
-<section id="countdown">
+<section class="pal arch" id="countdown">
   <h2 class="title rv">Countdown</h2>
   <p class="sub">until the pheras · 10 February 2027, 12:30 AM</p>
   <div class="tiles rv">
@@ -637,7 +653,7 @@ nav a[aria-current=true]{background:var(--maroon-bg);color:#fffaf0}
 </section>
 
 <!-- with love -->
-<section class="clouds" id="love">
+<section class="pal arch" id="love">
   <h2 class="title rv">With Love</h2>
   <svg class="flour" aria-hidden="true"><use href="#flourish"/></svg>
   <p class="loveletter rv">We warmly invite you to join us in celebrating this special union of two families. Your gracious presence and blessings will make the occasion truly memorable for Shrinkhala and Hritik.</p>
@@ -648,7 +664,7 @@ nav a[aria-current=true]{background:var(--maroon-bg);color:#fffaf0}
 </section>
 
 <!-- celebration -->
-<section class="night" id="programme">
+<section class="night pal arch" id="programme">
   <svg class="toran" viewBox="0 0 400 86" aria-hidden="true"><use href="#toran"/></svg>
   <div class="lanterns" aria-hidden="true"><svg viewBox="0 0 40 96"><use href="#lantern"/></svg><svg viewBox="0 0 40 96"><use href="#lantern"/></svg></div>
   <h2 class="title rv">Wedding Festivities</h2>
@@ -658,7 +674,7 @@ nav a[aria-current=true]{background:var(--maroon-bg);color:#fffaf0}
 </section>
 
 <!-- RSVP -->
-<section class="rsvp" id="rsvp">
+<section class="rsvp pal arch" id="rsvp">
   <div class="paper rv">
     <h2 class="title">Kindly Reply</h2>
     <div class="deadline">by 31 December 2026</div>
@@ -717,7 +733,7 @@ nav a[aria-current=true]{background:var(--maroon-bg);color:#fffaf0}
 </section>
 
 <!-- photos -->
-<section id="photos">
+<section class="pal arch" id="photos">
   <h2 class="title rv">Photo Wall</h2>
   <p class="sub">Every haldi splash, sangeet step and phera, in one place.</p>
   <h3 class="sub2">From the engagement</h3>
@@ -725,7 +741,7 @@ nav a[aria-current=true]{background:var(--maroon-bg);color:#fffaf0}
 </section>
 
 <!-- updates + family -->
-<section class="clouds" id="family">
+<section class="pal arch" id="family">
   <h2 class="title rv">Good to Know</h2>
   <svg class="flour" aria-hidden="true"><use href="#flourish"/></svg>
   <div id="updates"></div>
@@ -735,7 +751,7 @@ nav a[aria-current=true]{background:var(--maroon-bg);color:#fffaf0}
   <p class="center" style="margin:4px 0 0">Girish Chandra Prasad · <b>98166 86168</b></p>
 </section>
 
-<footer class="foot">
+<footer class="foot pal">
   <img class="mono" src="mono.jpg" alt="H S monogram">
   <p class="names" style="font-size:40px;margin-top:12px">Shrinkhala &amp; Hritik</p>
   <p class="sc">8 · 9 · 10 February 2027 · Jaipur</p>
